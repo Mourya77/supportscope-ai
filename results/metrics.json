@@ -1,0 +1,223 @@
+{
+  "dataset": {
+    "name": "Banking77 (PolyAI task-specific-datasets)",
+    "license": "CC BY 4.0",
+    "train_url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv",
+    "test_url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv",
+    "files": {
+      "train.csv": {
+        "rows": 10003,
+        "labels": 77,
+        "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+        "sha256_matches_expected": true
+      },
+      "test.csv": {
+        "rows": 3080,
+        "labels": 77,
+        "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+        "sha256_matches_expected": true
+      }
+    },
+    "total_labels": 77
+  },
+  "critical_intents": [
+    "card_payment_not_recognised",
+    "cash_withdrawal_not_recognised",
+    "compromised_card",
+    "direct_debit_payment_not_recognised",
+    "extra_charge_on_statement",
+    "lost_or_stolen_card",
+    "lost_or_stolen_phone",
+    "transaction_charged_twice",
+    "wrong_amount_of_cash_received"
+  ],
+  "threshold": 0.65,
+  "threshold_selection": {
+    "threshold": 0.65,
+    "target": 0.97,
+    "target_met": true,
+    "validation_coverage": 0.7108594270486343,
+    "validation_auto_resolve_accuracy": 0.9737582005623243,
+    "validation_size": 1501,
+    "validation_accuracy": 0.9107261825449701
+  },
+  "baseline": {
+    "classifier": {
+      "accuracy": 0.8905844155844156,
+      "macro_f1": 0.8907989938802368,
+      "errors": 337
+    },
+    "policy": {
+      "policy": "baseline",
+      "threshold": null,
+      "total": 3080,
+      "critical_total": 360,
+      "escalated": 363,
+      "escalation_rate": 0.11785714285714285,
+      "escalation_recall": 0.9583333333333334,
+      "missed_critical": 15,
+      "auto_resolved": 2717,
+      "auto_resolve_coverage": 0.8821428571428571,
+      "auto_resolve_accuracy": 0.8921604711078396,
+      "decision_reasons": {
+        "baseline_non_critical": 2717,
+        "critical_intent": 363
+      }
+    },
+    "train_seconds": 22.28
+  },
+  "full": {
+    "classifier": {
+      "accuracy": 0.9097402597402597,
+      "macro_f1": 0.9100790670769666,
+      "errors": 278
+    },
+    "policy": {
+      "policy": "full",
+      "threshold": 0.65,
+      "total": 3080,
+      "critical_total": 360,
+      "escalated": 835,
+      "escalation_rate": 0.2711038961038961,
+      "escalation_recall": 0.9888888888888889,
+      "missed_critical": 4,
+      "auto_resolved": 2245,
+      "auto_resolve_coverage": 0.7288961038961039,
+      "auto_resolve_accuracy": 0.978619153674833,
+      "decision_reasons": {
+        "low_confidence": 462,
+        "confident_non_critical": 2245,
+        "critical_keyword": 142,
+        "critical_intent": 231
+      }
+    },
+    "train_seconds_including_threshold_selection": 12.52
+  },
+  "mcnemar": {
+    "baseline_correct_full_wrong": 32,
+    "baseline_wrong_full_correct": 91,
+    "discordant_pairs": 123,
+    "p_value_exact_two_sided": 9.738842158273568e-08,
+    "significant_at_0_05": true
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "auto_resolve_coverage": 0.8633116883116884,
+      "auto_resolve_accuracy": 0.9202707784881534,
+      "escalation_recall": 0.9805555555555555,
+      "missed_critical": 7,
+      "escalated": 421
+    },
+    {
+      "threshold": 0.35,
+      "auto_resolve_coverage": 0.8519480519480519,
+      "auto_resolve_accuracy": 0.9272103658536586,
+      "escalation_recall": 0.9805555555555555,
+      "missed_critical": 7,
+      "escalated": 456
+    },
+    {
+      "threshold": 0.4,
+      "auto_resolve_coverage": 0.837012987012987,
+      "auto_resolve_accuracy": 0.9375484871993793,
+      "escalation_recall": 0.9861111111111112,
+      "missed_critical": 5,
+      "escalated": 502
+    },
+    {
+      "threshold": 0.45,
+      "auto_resolve_coverage": 0.8191558441558442,
+      "auto_resolve_accuracy": 0.9460959175584621,
+      "escalation_recall": 0.9888888888888889,
+      "missed_critical": 4,
+      "escalated": 557
+    },
+    {
+      "threshold": 0.5,
+      "auto_resolve_coverage": 0.8003246753246753,
+      "auto_resolve_accuracy": 0.9533468559837728,
+      "escalation_recall": 0.9888888888888889,
+      "missed_critical": 4,
+      "escalated": 615
+    },
+    {
+      "threshold": 0.55,
+      "auto_resolve_coverage": 0.7795454545454545,
+      "auto_resolve_accuracy": 0.9608496459808413,
+      "escalation_recall": 0.9888888888888889,
+      "missed_critical": 4,
+      "escalated": 679
+    },
+    {
+      "threshold": 0.6,
+      "auto_resolve_coverage": 0.7584415584415585,
+      "auto_resolve_accuracy": 0.9704623287671232,
+      "escalation_recall": 0.9888888888888889,
+      "missed_critical": 4,
+      "escalated": 744
+    },
+    {
+      "threshold": 0.65,
+      "auto_resolve_coverage": 0.7288961038961039,
+      "auto_resolve_accuracy": 0.978619153674833,
+      "escalation_recall": 0.9888888888888889,
+      "missed_critical": 4,
+      "escalated": 835
+    },
+    {
+      "threshold": 0.7,
+      "auto_resolve_coverage": 0.6964285714285714,
+      "auto_resolve_accuracy": 0.9846153846153847,
+      "escalation_recall": 0.9916666666666667,
+      "missed_critical": 3,
+      "escalated": 935
+    },
+    {
+      "threshold": 0.75,
+      "auto_resolve_coverage": 0.6551948051948052,
+      "auto_resolve_accuracy": 0.9890981169474727,
+      "escalation_recall": 0.9944444444444445,
+      "missed_critical": 2,
+      "escalated": 1062
+    },
+    {
+      "threshold": 0.8,
+      "auto_resolve_coverage": 0.5912337662337662,
+      "auto_resolve_accuracy": 0.9934102141680395,
+      "escalation_recall": 0.9972222222222222,
+      "missed_critical": 1,
+      "escalated": 1259
+    },
+    {
+      "threshold": 0.85,
+      "auto_resolve_coverage": 0.5029220779220779,
+      "auto_resolve_accuracy": 0.9954809554551324,
+      "escalation_recall": 1.0,
+      "missed_critical": 0,
+      "escalated": 1531
+    },
+    {
+      "threshold": 0.9,
+      "auto_resolve_coverage": 0.32597402597402597,
+      "auto_resolve_accuracy": 0.9970119521912351,
+      "escalation_recall": 1.0,
+      "missed_critical": 0,
+      "escalated": 2076
+    },
+    {
+      "threshold": 0.95,
+      "auto_resolve_coverage": 0.02564935064935065,
+      "auto_resolve_accuracy": 1.0,
+      "escalation_recall": 1.0,
+      "missed_critical": 0,
+      "escalated": 3001
+    }
+  ],
+  "latency": {
+    "messages": 100,
+    "median_ms": 12.889774501672946,
+    "p95_ms": 14.065597999433521,
+    "note": "single-message end-to-end triage, local CPU, warm model"
+  }
+}
